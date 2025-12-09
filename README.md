@@ -12,6 +12,31 @@
 - Mock бизнес-объекты для демонстрации
 - Проверка разрешений перед доступом к ресурсам
 
+Схема таблиц
+┌─────────────────┐      ┌─────────────────┐      ┌─────────────────┐
+│     users       │      │     roles       │      │ business_elements│
+├─────────────────┤      ├─────────────────┤      ├─────────────────┤
+│ • id           │      │ • id           │      │ • id           │
+│ • email        │─────▶│ • name         │      │ • name         │
+│ • hashed_pass  │      │ • description  │      │ • description  │
+│ • first_name   │      └─────────────────┘      │ • table_name   │
+│ • last_name    │                │               └─────────────────┘
+│ • is_active    │                │                        │
+│ • is_deleted   │                │                        │
+│ • role_id      │────────────────┘               ┌─────────────────┐
+└─────────────────┘                               │   role_rules    │
+         │                                         ├─────────────────┤
+┌─────────────────┐                               │ • id           │
+│   sessions      │                               │ • role_id      │◀──┐
+├─────────────────┤                               │ • element_id   │◀──┘
+│ • id           │                               │ • read_permission │
+│ • session_id   │                               │ • read_all_permission│
+│ • user_id      │◀───────────────────────────────│ • create_permission│
+│ • expires_at   │                               │ • update_permission│
+│ • is_active    │                               │ • update_all_permission│
+└─────────────────┘                               │ • delete_permission│
+                                                  │ • delete_all_permission│
+                                                  └─────────────────┘
 ## Установка и запуск
 
 ### 1. Установка Виртуального окружения
@@ -25,3 +50,5 @@ pip install -r requirements.txt
 python run.py
 
 ### Swagger UI документация : 127.0.0.1:8000/docs
+
+### В приложении уже создан тестовый администратор email=admin@example.com password=admin123 и тестовый пользователь email=user@example.com password=user123
